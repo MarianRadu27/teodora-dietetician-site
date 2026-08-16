@@ -583,10 +583,33 @@ select:focus-visible {
 
 .article-dates {
   color: var(--color-muted);
+  display: grid;
+  font-size: 0.96rem;
+  gap: 6px;
+}
+
+.article-meta-row {
+  align-items: baseline;
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.96rem;
-  gap: 8px 18px;
+  gap: 6px 10px;
+}
+
+.article-meta-separator {
+  color: var(--color-green);
+}
+
+.article-author a {
+  color: var(--color-green-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.article-author a:hover,
+.article-author a:focus-visible {
+  color: var(--color-green);
 }
 
 .article-main-image,
