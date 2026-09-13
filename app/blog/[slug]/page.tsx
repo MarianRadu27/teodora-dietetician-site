@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ArticlePortableText } from "../../components/blog/ArticlePortableText";
@@ -174,14 +175,33 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               <h1 className="h1 title-left">{article.title}</h1>
               {article.excerpt ? <p className="lead">{article.excerpt}</p> : null}
               <div className="article-dates">
-                {publishedDate ? (
-                  <time dateTime={article.publishedAt}>{publishedDate}</time>
-                ) : null}
-                {updatedDate ? (
-                  <time dateTime={article.updatedAt}>Actualizat la {updatedDate}</time>
-                ) : null}
-                {readingTime ? (
-                  <span className="reading-time">{readingTime}</span>
+                <div className="article-meta-row">
+                  <span className="article-author">
+                    Autor: <Link href="/despre">Teodora Pălii</Link>
+                  </span>
+                  {publishedDate ? (
+                    <>
+                      <span aria-hidden="true" className="article-meta-separator">
+                        ·
+                      </span>
+                      <time dateTime={article.publishedAt}>{publishedDate}</time>
+                    </>
+                  ) : null}
+                </div>
+                {updatedDate || readingTime ? (
+                  <div className="article-meta-row">
+                    {updatedDate ? (
+                      <time dateTime={article.updatedAt}>Actualizat la {updatedDate}</time>
+                    ) : null}
+                    {updatedDate && readingTime ? (
+                      <span aria-hidden="true" className="article-meta-separator">
+                        ·
+                      </span>
+                    ) : null}
+                    {readingTime ? (
+                      <span className="reading-time">{readingTime}</span>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             </header>
