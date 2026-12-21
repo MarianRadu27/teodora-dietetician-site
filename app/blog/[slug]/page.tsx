@@ -208,17 +208,19 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
 
             {mainImageUrl ? (
               <figure className="article-main-image">
-                <Image
-                  alt={article.mainImage?.alt ?? ""}
-                  blurDataURL={article.mainImage?.asset?.metadata?.lqip}
-                  height={880}
-                  placeholder={
-                    article.mainImage?.asset?.metadata?.lqip ? "blur" : "empty"
-                  }
-                  priority
-                  src={mainImageUrl}
-                  width={1400}
-                />
+                <div className="photo-hover article-photo">
+                  <Image
+                    alt={article.mainImage?.alt ?? ""}
+                    blurDataURL={article.mainImage?.asset?.metadata?.lqip}
+                    height={880}
+                    placeholder={
+                      article.mainImage?.asset?.metadata?.lqip ? "blur" : "empty"
+                    }
+                    priority
+                    src={mainImageUrl}
+                    width={1400}
+                  />
+                </div>
                 {article.mainImage?.caption ? (
                   <figcaption>{article.mainImage.caption}</figcaption>
                 ) : null}

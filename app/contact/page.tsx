@@ -17,6 +17,19 @@ export const metadata = createPageMetadata({
   canonical: "/contact",
 });
 
+/* Contact ca o listă editorială: poza mare în stânga (rămâne pe loc la scroll),
+   în dreapta câte un rând pentru fiecare mod de contact, cu eticheta mică,
+   valoarea scrisă mare și o săgeată. Programarea online e primul rând. */
+
+type ContactRow = {
+  label: string;
+  value: string;
+  note?: string;
+  href: string;
+  external?: boolean;
+  primary?: boolean;
+};
+
 export default function ContactPage() {
   const optionalLocationDetails = [
     ["Etaj", officeLocation.floor],
@@ -25,99 +38,144 @@ export default function ContactPage() {
     ["Parcare", officeLocation.parkingInformation],
   ].filter(([, value]) => isOfficeLocationValueComplete(value));
 
+  const rows: ContactRow[] = [
+    {
+      label: "Programare",
+      value: "Alege ziua și ora disponibile",
+      note: "Metoda principală de contact",
+      href: "/programare",
+      primary: true,
+    },
+    {
+      label: "WhatsApp",
+      value: "Scrie-mi pe WhatsApp",
+      note: "Pentru întrebări rapide",
+      href: brand.whatsappUrl,
+      external: true,
+    },
+    {
+      label: "E-mail",
+      value: brand.email,
+      href: `mailto:${brand.email}`,
+    },
+    {
+      label: "Telefon",
+      value: brand.phoneDisplay,
+      href: "tel:+40778186580",
+    },
+    {
+      label: "Cabinet",
+      value: officeLocation.name,
+      note: `${officeLocation.address}, ${officeLocation.city} · ${
+        hasOfficeLocationMapUrl() ? "Deschide în Google Maps" : "numai pe bază de programare"
+      }`,
+      href: hasOfficeLocationMapUrl() ? officeLocation.mapUrl : "/programare?modalitate=cabinet",
+      external: hasOfficeLocationMapUrl(),
+    },
+  ];
+
   return (
     <main>
-      <section className="section">
-        <div className="container">
-          <div className="section-heading contact-page-heading">
+      <section className="section contact-page">
+        <div className="container contact-split">
+          <div className="contact-split-photo-wrap">
+            <div className="photo-hover contact-split-photo">
+              <Image
+                alt="Teodora Pălii"
+                height={900}
+                priority
+                sizes="(max-width: 900px) 92vw, 480px"
+                src={brand.contacImage}
+                width={1600}
+              />
+            </div>
+          </div>
+
+          <div className="contact-split-copy">
             <h1 className="h1">Hai să stabilim primul pas</h1>
             <p className="lead">
               Programarea online este metoda principală de contact. Pentru
               întrebări rapide, poți folosi WhatsApp sau e-mail.
             </p>
-          </div>
 
-          <div className="contact-grid">
-            <div className="contact-card-stack">
-              <article className="soft-card contact-info-card">
-                <h2 className="h3">Date de contact</h2>
-                <div className="contact-link-list" style={{ marginTop: 16 }}>
-                  <a href={`mailto:${brand.email}`}>{brand.email}</a>
-                  <a href="tel:+40778186580">{brand.phoneDisplay}</a>
-                  <span>{brand.location}, numai pe bază de programare</span>
-                </div>
-                <div className="social-links" aria-label="Rețele sociale">
-                  <a
-                    aria-label="Deschide WhatsApp pentru Teodora Pălii"
-                    className="social-link social-link-light"
-                    href={brand.whatsappUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <SocialIcon name="whatsapp" />
-                  </a>
-                  <a
-                    aria-label="Deschide pagina de Instagram Dietetician Teodora"
-                    className="social-link social-link-light"
-                    href={brand.instagramUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <SocialIcon name="instagram" />
-                  </a>
-                  <a
-                    aria-label="Deschide pagina de Facebook Dietetician Teodora"
-                    className="social-link social-link-light"
-                    href={brand.facebookUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <SocialIcon name="facebook" />
-                  </a>
-                </div>
-              </article>
+            <ul className="contact-rows">
+              {rows.map((row) => {
+                const content = (
+                  <>
+                    <span className="contact-row-label">{row.label}</span>
+                    <span className="contact-row-main">
+                      <span className="contact-row-value">{row.value}</span>
+                      {row.note ? <span className="contact-row-note">{row.note}</span> : null}
+                    </span>
+                    <span aria-hidden="true" className="contact-row-arrow">
+                      →
+                    </span>
+                  </>
+                );
+                const className = `contact-row ${row.primary ? "contact-row--primary" : ""}`.trim();
+                return (
+                  <li key={row.label}>
+                    {row.external ? (
+                      <a className={className} href={row.href} rel="noopener noreferrer" target="_blank">
+                        {content}
+                      </a>
+                    ) : row.href.startsWith("/") ? (
+                      <Link className={className} href={row.href}>
+                        {content}
+                      </Link>
+                    ) : (
+                      <a className={className} href={row.href}>
+                        {content}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
 
-              <article className="soft-card contact-location-card">
-                <h2 className="h3">Consultații în cabinet</h2>
-                <p className="body-text" style={{ marginTop: 12 }}>
-                  Consultațiile cu prezență fizică se desfășoară la:
-                </p>
-                <address className="office-address">
-                  <strong>{officeLocation.name}</strong>
-                  <span>{officeLocation.address}</span>
-                  <span>{officeLocation.city}</span>
-                </address>
-                {optionalLocationDetails.length > 0 ? (
-                  <dl className="office-detail-list">
-                    {optionalLocationDetails.map(([label, value]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : null}
-                {hasOfficeLocationMapUrl() ? (
-                  <a
-                    className="button button-secondary"
-                    href={officeLocation.mapUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    Deschide în Google Maps
-                  </a>
-                ) : null}
-              </article>
-            </div>
-
-            <div className="contact-photo-card">
-              <Image
-                alt="Teodora Pălii"
-                className="contact-photo"
-                height={900}
-                src={brand.contacImage}
-                width={1600}
-              />
+            <div className="contact-split-footer">
+              <p className="contact-split-note">
+                {brand.location}, numai pe bază de programare.
+              </p>
+              {optionalLocationDetails.length > 0 ? (
+                <dl className="office-detail-list">
+                  {optionalLocationDetails.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+              <div aria-label="Rețele sociale" className="social-links contact-split-social">
+                <a
+                  aria-label="Deschide WhatsApp pentru Teodora Pălii"
+                  className="social-link social-link-light"
+                  href={brand.whatsappUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <SocialIcon name="whatsapp" />
+                </a>
+                <a
+                  aria-label="Deschide pagina de Instagram Dietetician Teodora"
+                  className="social-link social-link-light"
+                  href={brand.instagramUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <SocialIcon name="instagram" />
+                </a>
+                <a
+                  aria-label="Deschide pagina de Facebook Dietetician Teodora"
+                  className="social-link social-link-light"
+                  href={brand.facebookUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <SocialIcon name="facebook" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

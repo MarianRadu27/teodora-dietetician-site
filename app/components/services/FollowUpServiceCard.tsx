@@ -26,6 +26,7 @@ export function FollowUpServiceCard({
     <article className="soft-card follow-up-card services-anchor" id={service.detailsAnchor}>
       <p className="services-path-tag">{association}</p>
       <h3 className="h3">{service.title}</h3>
+      <p className="body-text">{service.description}</p>
       <dl className="services-meta-list">
         <div>
           <dt>Frecvență</dt>

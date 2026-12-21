@@ -1,8 +1,8 @@
-import { CollaborationSteps } from "../components/services/CollaborationSteps";
 import { ServicesAudience } from "../components/services/ServicesAudience";
 import { ServicesFinalCta } from "../components/services/ServicesFinalCta";
 import { ServicesHero } from "../components/services/ServicesHero";
-import { ServicesPricingGrid } from "../components/services/ServicesPricingGrid";
+import { ServicesJourney } from "../components/services/ServicesJourney";
+import { ServicesPriceList } from "../components/services/ServicesPriceList";
 import { createPageMetadata } from "../../lib/pageMetadata";
 
 export const metadata = createPageMetadata({
@@ -17,8 +17,8 @@ export default function ServicesPage() {
     <main>
       <ServicesHero />
       <ServicesAudience />
-      <ServicesPricingGrid />
-      <CollaborationSteps />
+      <ServicesJourney />
+      <ServicesPriceList />
       <ServicesFinalCta />
     </main>
   );

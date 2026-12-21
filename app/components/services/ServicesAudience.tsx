@@ -1,17 +1,24 @@
-import Link from "next/link";
-
 import {
   servicesAudienceGroups,
   servicesExclusions,
 } from "../../../config/nutritionServices";
 import { RevealOnScroll } from "../RevealOnScroll";
 
+/* Pentru cine: cele 8 grupuri (4 categorii de persoane și 4 obiective)
+   ca un șir de etichete scurte, plus nota cu ce nu include. */
+
 export function ServicesAudience() {
+  const items = [
+    ...servicesAudienceGroups.audiences,
+    ...servicesAudienceGroups.goals,
+  ];
+
   return (
     <section className="section about-band services-audience-section">
       <div className="container">
         <RevealOnScroll>
-          <div className="section-heading services-audience-heading">
+          <div className="section-heading center services-audience-heading">
+            <p className="eyebrow">Pentru cine</p>
             <p className="lead">
               Serviciile sunt gândite pentru persoane aflate în etape diferite,
               cu obiective și nevoi nutriționale variate.
@@ -19,63 +26,23 @@ export function ServicesAudience() {
           </div>
         </RevealOnScroll>
 
-        <div className="services-audience-grid">
-          {servicesAudienceGroups.audiences.map((item, index) => (
-            <div
-              className="services-audience-slot"
-              key={item.title}
-              style={{ gridColumn: 1, gridRow: index + 1 }}
-            >
-              <RevealOnScroll delay={index * 50}>
-                <article className="services-audience-card">
-                  <h3 className="h3">{item.title}</h3>
-                  <p className="services-audience-description">
-                    <span
-                      aria-hidden="true"
-                      className="services-audience-line"
-                    />
-                    <span>{item.description}</span>
-                  </p>
+        <ul className="services-tag-grid">
+          {items.map((item, index) => (
+            <li key={item.title}>
+              <RevealOnScroll delay={(index % 4) * 50}>
+                <article className="services-tag">
+                  <h3 className="services-tag-title">{item.title}</h3>
+                  <p className="services-tag-text">{item.description}</p>
                 </article>
               </RevealOnScroll>
-            </div>
+            </li>
           ))}
-
-          {servicesAudienceGroups.goals.map((item, index) => (
-            <div
-              className="services-audience-slot"
-              key={item.title}
-              style={{ gridColumn: 2, gridRow: index + 1 }}
-            >
-              <RevealOnScroll delay={(index + 4) * 50}>
-                <article className="services-audience-card">
-                  <h3 className="h3">{item.title}</h3>
-                  <p className="services-audience-description">
-                    <span
-                      aria-hidden="true"
-                      className="services-audience-line"
-                    />
-                    <span>{item.description}</span>
-                  </p>
-                </article>
-              </RevealOnScroll>
-            </div>
-          ))}
-        </div>
+        </ul>
 
         <RevealOnScroll>
-          <div className="services-note-stack">
-            <p className="services-exclusion-note">
-              <span aria-hidden="true" className="services-note-line" />
-              <span>{servicesExclusions}</span>
-            </p>
-            <Link
-              className="button button-primary services-audience-secondary-cta"
-              href="#traseu"
-            >
-              Descoperă cum decurge colaborarea
-            </Link>
-          </div>
+          <p className="services-exclusion-note services-exclusion-note--center">
+            {servicesExclusions}
+          </p>
         </RevealOnScroll>
       </div>
     </section>

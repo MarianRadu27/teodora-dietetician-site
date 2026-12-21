@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 
+import { BlogExplorer, type BlogCardData } from "../components/blog/BlogExplorer";
 import { client } from "../../sanity/client";
 import { urlFor } from "../../sanity/image";
 import { BLOG_ARTICLES_QUERY } from "../../sanity/queries";
@@ -30,75 +30,41 @@ async function getBlogArticles() {
   }
 }
 
+function toCard(article: BlogArticleCard, width: number, height: number): BlogCardData {
+  return {
+    id: article._id,
+    title: article.title ?? "",
+    href: article.slug ? `/blog/${article.slug}` : "/blog",
+    excerpt: article.excerpt ?? null,
+    imageUrl: article.mainImage?.asset
+      ? urlFor(article.mainImage).width(width).height(height).fit("crop").url()
+      : null,
+    imageAlt: article.mainImage?.alt ?? "",
+    lqip: article.mainImage?.asset?.metadata?.lqip ?? null,
+    publishedAt: article.publishedAt ?? null,
+    publishedLabel: article.publishedAt
+      ? dateFormatter.format(new Date(article.publishedAt))
+      : null,
+    readingTime: formatReadingTime(article.bodyPlainText ?? article.excerpt),
+    categoryTitle: article.category?.title ?? "Articol",
+    categoryKey: article.category?.slug ?? article.category?._id ?? "articol",
+  };
+}
+
 export default async function BlogPage() {
   const articles = await getBlogArticles();
+  const cards = articles.map((article) => toCard(article, 900, 620));
 
   return (
     <main>
-      <section className="section">
+      <section className="section blog-page">
         <div className="container">
           <div className="section-heading center blog-page-heading">
             <h1 className="h1">Articole educative despre nutriție</h1>
           </div>
 
-          {articles.length > 0 ? (
-            <div className="card-grid grid-3">
-              {articles.map((article) => {
-                const imageUrl = article.mainImage?.asset
-                  ? urlFor(article.mainImage).width(900).height(620).fit("crop").url()
-                  : null;
-                const imageAlt = article.mainImage?.alt ?? "";
-                const publishedDate = article.publishedAt
-                  ? dateFormatter.format(new Date(article.publishedAt))
-                  : null;
-                const readingTime = formatReadingTime(
-                  article.bodyPlainText ?? article.excerpt,
-                );
-                const articleHref = article.slug ? `/blog/${article.slug}` : "/blog";
-
-                return (
-                  <Link
-                    aria-label={`Citește articolul ${article.title ?? ""}`}
-                    className="blog-card-link"
-                    href={articleHref}
-                    key={article._id}
-                  >
-                    <article className="soft-card blog-card">
-                      {imageUrl ? (
-                        <Image
-                          className="blog-card-image"
-                          src={imageUrl}
-                          alt={imageAlt}
-                          width={900}
-                          height={620}
-                          placeholder={
-                            article.mainImage?.asset?.metadata?.lqip ? "blur" : "empty"
-                          }
-                          blurDataURL={article.mainImage?.asset?.metadata?.lqip}
-                        />
-                      ) : null}
-
-                      <div className="blog-card-meta">
-                        <p className="eyebrow">{article.category?.title ?? "Articol"}</p>
-                        <div className="blog-card-meta-details">
-                          {publishedDate ? (
-                            <time dateTime={article.publishedAt}>{publishedDate}</time>
-                          ) : null}
-                          {readingTime ? (
-                            <span className="reading-time">{readingTime}</span>
-                          ) : null}
-                        </div>
-                      </div>
-
-                      <h2 className="h3">{article.title}</h2>
-                      {article.excerpt ? (
-                        <p className="blog-card-excerpt">{article.excerpt}</p>
-                      ) : null}
-                    </article>
-                  </Link>
-                );
-              })}
-            </div>
+          {cards.length > 0 ? (
+            <BlogExplorer cards={cards} />
           ) : (
             <article className="soft-card blog-empty-state">
               <p>Nu există încă articole publicate.</p>
