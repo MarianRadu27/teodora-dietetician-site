@@ -84,8 +84,10 @@ select:focus-visible {
 .h2,
 .h3 {
   color: var(--color-text);
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  letter-spacing: 0;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 .h1 {
@@ -179,8 +181,9 @@ select:focus-visible {
 
 .brand-mark {
   color: var(--color-text);
-  display: grid;
-  gap: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   line-height: 1.12;
   text-decoration: none;
 }
@@ -189,10 +192,30 @@ select:focus-visible {
   font-size: 1.04rem;
 }
 
-.brand-mark span {
+.brand-mark__semn {
+  display: block;
+  height: 50px;
+  width: auto;
+  flex: none;
+}
+
+.brand-mark__text {
+  display: grid;
+  gap: 5px;
+}
+
+.brand-mark__nume {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+
+.brand-mark__text > span {
   color: var(--color-green);
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .nav-links {
@@ -659,7 +682,8 @@ select:focus-visible {
 .article-body h2,
 .article-body h3 {
   color: var(--color-text);
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.13;
@@ -679,7 +703,8 @@ select:focus-visible {
   border-left: 3px solid var(--color-green);
   border-radius: 0 16px 16px 0;
   color: var(--color-green-dark);
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-size: clamp(1.25rem, 2vw, 1.6rem);
   line-height: 1.55;
   padding: 20px 24px;
@@ -790,7 +815,8 @@ select:focus-visible {
 }
 
 .need-card-keyword {
-  font-family: var(--font-heading);
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-size: 1.16rem;
   font-weight: 700;
 }
@@ -1984,7 +2010,8 @@ select:focus-visible {
   border-radius: var(--radius-md);
   color: var(--color-text);
   display: flex;
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-size: 1.18rem;
   font-weight: 700;
   justify-content: center;
@@ -2504,7 +2531,8 @@ select:focus-visible {
 .custom-booking-calendar-header h2,
 .custom-booking-times-header h2 {
   color: var(--color-text);
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   letter-spacing: 0;
   margin: 0;
 }
@@ -2838,7 +2866,8 @@ select:focus-visible {
 
 .custom-booking-fieldset legend {
   color: var(--color-green-dark);
-  font-family: var(--font-heading);
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-size: 1.2rem;
   font-weight: 800;
   padding: 0 12px 0 0;
@@ -2948,7 +2977,8 @@ select:focus-visible {
 
 .custom-booking-review-section h3 {
   color: var(--color-green-dark);
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-size: 1.35rem;
   letter-spacing: 0;
   margin: 0 0 18px;
@@ -3289,7 +3319,8 @@ select:focus-visible {
 .legal-section h2,
 .legal-section h3 {
   color: var(--color-text);
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   letter-spacing: 0;
 }
 
@@ -4001,7 +4032,8 @@ select:focus-visible {
 
 .cookie-consent-copy h2 {
   color: var(--color-text);
-  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-style: italic;
   font-size: clamp(1.35rem, 2vw, 1.75rem);
   line-height: 1.2;
   margin: 0 0 8px;
@@ -4138,5 +4170,2748 @@ select:focus-visible {
 
   .cookie-consent-status {
     align-self: flex-start;
+  }
+}
+
+
+/* ===== Header: mai mic și ca sticla la scroll ===== */
+.site-header {
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    margin-bottom 0.35s ease;
+}
+
+.site-nav {
+  transition: min-height 0.35s ease;
+}
+
+.brand-mark__semn,
+.brand-mark__nume {
+  transition: height 0.35s ease;
+}
+
+.brand-mark__text > span {
+  transition:
+    font-size 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+  background: rgba(247, 244, 238, 0.62);
+  box-shadow: 0 8px 30px rgba(46, 51, 47, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.site-header.is-scrolled .site-nav {
+  min-height: 62px;
+}
+
+/* bara se face cu 12px mai mică, dar spațiul ei din pagină rămâne același,
+   ca restul paginii să nu se miște (altfel bara tremură la scroll) */
+.site-header.is-scrolled {
+  margin-bottom: 12px;
+}
+
+.site-header.is-scrolled .brand-mark__semn {
+  height: 42px;
+}
+
+.site-header.is-scrolled .brand-mark__nume {
+  height: 22px;
+}
+
+.site-header.is-scrolled .brand-mark__text > span {
+  font-size: 0.62rem;
+}
+
+@media (max-width: 480px) {
+  .site-nav {
+    gap: 12px;
+  }
+
+  .brand-mark__text > span,
+  .site-header.is-scrolled .brand-mark__text > span {
+    font-size: 0.5rem;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-nav,
+  .brand-mark__semn,
+  .brand-mark__nume,
+  .brand-mark__text > span {
+    transition: none;
+  }
+}
+
+/* ===== Hero animat, hover pe poză, bandă plutitoare ===== */
+.hero-title span,
+.hero-copy .lead,
+.hero-copy .button-row {
+  animation: hero-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.hero-title span:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.hero-title span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.hero-copy .lead {
+  animation-delay: 0.36s;
+}
+
+.hero-copy .button-row {
+  animation-delay: 0.48s;
+}
+
+.hero-photo {
+  transform-origin: 50% 100%;
+  transition:
+    scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.7s ease;
+  animation: hero-photo-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards;
+}
+
+.hero-organic-background {
+  transition:
+    scale 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    rotate 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation:
+    hero-fade 1.2s ease backwards,
+    hero-blob-float 12s ease-in-out 1.2s infinite alternate;
+}
+
+@media (hover: hover) {
+  .hero-photo:hover {
+    filter: drop-shadow(0 26px 30px rgba(65, 86, 64, 0.22));
+    scale: 1.03;
+    translate: 0 -8px;
+  }
+
+  .hero-photo-wrap:has(.hero-photo:hover) .hero-organic-background {
+    rotate: -4deg;
+    scale: 1.05;
+  }
+}
+
+/* banda cu licența: capsulă rotunjită, plutitoare */
+.home-credentials-strip {
+  position: relative;
+  z-index: 3;
+  border: 0;
+  background: transparent;
+  padding: 26px 0 30px;
+}
+
+.home-credentials-strip .credibility-grid {
+  max-width: 980px;
+  padding: 18px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 18px 40px rgba(46, 51, 47, 0.1),
+    0 2px 6px rgba(46, 51, 47, 0.05);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: strip-float 6s ease-in-out infinite;
+}
+
+@media (min-width: 1081px) {
+  .home-credentials-strip {
+    margin-top: -34px;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-credentials-strip .credibility-grid {
+    width: calc(100% - 32px);
+    padding: 18px 20px;
+    border-radius: 24px;
+  }
+}
+
+/* cât rulează intro-ul, animațiile din hero așteaptă */
+.logo-intro-lock .hero-title span,
+.logo-intro-lock .hero-copy .lead,
+.logo-intro-lock .hero-copy .button-row,
+.logo-intro-lock .hero-photo,
+.logo-intro-lock .hero-organic-background {
+  animation-play-state: paused;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+
+@keyframes hero-photo-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 24px;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-blob-float {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -18px -16px;
+  }
+}
+
+@keyframes strip-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title span,
+  .hero-copy .lead,
+  .hero-copy .button-row,
+  .hero-photo,
+  .hero-organic-background,
+  .home-credentials-strip .credibility-grid {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ===== Copac în fundal care crește la scroll ===== */
+.scroll-tree {
+  position: fixed;
+  right: clamp(-120px, 2vw, 60px);
+  bottom: 0;
+  z-index: -1;
+  width: auto;
+  height: min(90vh, 860px);
+  aspect-ratio: 0.93;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .scroll-tree {
+    right: 50%;
+    height: min(72vh, 580px);
+    translate: 50% 0;
+    opacity: 0.28;
+  }
+}
+
+/* ===== Butoane și carduri: plutire ușoară + hover ===== */
+:root {
+  --float-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* plutire: fiecare element urcă și coboară puțin, decalat față de vecini */
+.button,
+.nav-cta,
+.need-card,
+.home-service-card,
+.faq-category-card,
+.work-process-card,
+.compact-service-card,
+.services-audience-card,
+.services-mode-link-card {
+  animation: ui-float 6s ease-in-out infinite;
+}
+
+.button,
+.nav-cta {
+  animation-duration: 4.8s;
+  animation-name: ui-float-small;
+}
+
+.button-row > :nth-child(2),
+.reveal:nth-child(3n + 2) > *,
+.reveal:nth-child(3n + 2) .button {
+  animation-delay: -2s;
+}
+
+.reveal:nth-child(3n) > *,
+.reveal:nth-child(3n) .button {
+  animation-delay: -4s;
+}
+
+.nav-cta {
+  animation-delay: -1.2s;
+}
+
+.need-card.is-open {
+  animation-play-state: paused;
+}
+
+/* hover pe butoane */
+.button,
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.35s var(--float-ease),
+    transform 0.35s var(--float-ease);
+}
+
+.button-primary::after,
+.nav-cta::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  content: "";
+  translate: -120% 0;
+  transition: translate 0.75s var(--float-ease);
+}
+
+@media (hover: hover) {
+  .button:hover,
+  .nav-cta:hover {
+    animation-play-state: paused;
+    transform: translateY(-3px) scale(1.03);
+  }
+
+  .button-primary:hover,
+  .nav-cta:hover {
+    box-shadow: 0 12px 26px rgba(65, 86, 64, 0.3);
+  }
+
+  .button-primary:hover::after,
+  .nav-cta:hover::after {
+    translate: 120% 0;
+  }
+
+  .button-secondary:hover {
+    border-color: rgba(65, 86, 64, 0.45);
+    background: rgba(237, 243, 234, 0.95);
+    box-shadow: 0 12px 26px rgba(46, 51, 47, 0.12);
+  }
+
+  /* hover pe carduri */
+  .need-card:hover,
+  .soft-card.home-service-card:hover,
+  .faq-category-card:hover,
+  .work-process-card:hover,
+  .compact-service-card:hover,
+  .services-audience-card:hover,
+  .services-mode-link-card:hover {
+    animation-play-state: paused;
+    border-color: rgba(65, 86, 64, 0.32);
+    box-shadow:
+      0 24px 50px rgba(46, 51, 47, 0.12),
+      0 0 0 4px rgba(143, 168, 130, 0.12);
+    transform: translateY(-6px) scale(1.015);
+  }
+
+  .need-card:hover .need-card-chevron {
+    translate: 0 2px;
+  }
+}
+
+.need-card,
+.home-service-card,
+.faq-category-card,
+.work-process-card,
+.compact-service-card,
+.services-audience-card,
+.services-mode-link-card {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.45s var(--float-ease),
+    transform 0.45s var(--float-ease);
+}
+
+.need-card-chevron {
+  transition:
+    transform 0.3s ease,
+    translate 0.3s var(--float-ease);
+}
+
+@keyframes ui-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes ui-float-small {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .nav-cta,
+  .need-card,
+  .home-service-card,
+  .faq-category-card,
+  .work-process-card,
+  .compact-service-card,
+  .services-audience-card,
+  .services-mode-link-card {
+    animation: none;
+  }
+
+  .button-primary::after,
+  .nav-cta::after {
+    display: none;
+  }
+}
+
+/* ===== Meniu: hover cu linie care crește din centru ===== */
+.nav-link:not(.nav-cta) {
+  position: relative;
+  padding: 6px 2px;
+  transition:
+    color 0.25s ease,
+    translate 0.3s var(--float-ease, ease);
+}
+
+.nav-link:not(.nav-cta)::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-green), var(--color-green-dark), var(--color-green));
+  content: "";
+  scale: 0 1;
+  transition: scale 0.35s var(--float-ease, ease);
+}
+
+.nav-link[aria-current="page"]:not(.nav-cta) {
+  color: var(--color-green-dark);
+}
+
+.nav-link[aria-current="page"]:not(.nav-cta)::after {
+  scale: 0.6 1;
+}
+
+@media (hover: hover) {
+  .nav-link:not(.nav-cta):hover {
+    color: var(--color-green-dark);
+    translate: 0 -2px;
+  }
+
+  .nav-link:not(.nav-cta):hover::after {
+    scale: 1 1;
+  }
+}
+
+@media (max-width: 1080px) {
+  .nav-link:not(.nav-cta) {
+    padding: 12px;
+  }
+
+  .nav-link:not(.nav-cta)::after {
+    right: auto;
+    bottom: 6px;
+    left: 12px;
+    width: 28px;
+    transform-origin: left center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link:not(.nav-cta),
+  .nav-link:not(.nav-cta)::after {
+    transition: none;
+  }
+}
+
+/* ===== Carduri cu teme: se deschide doar cardul apăsat, nu tot rândul ===== */
+.needs-grid {
+  align-items: start;
+}
+
+.needs-grid .reveal {
+  height: auto;
+  align-self: start;
+}
+
+.needs-grid .need-card {
+  height: auto;
+}
+
+/* ===== Bandă cu servicii care derulează de la dreapta la stânga ===== */
+.services-marquee {
+  --marquee-gap: 22px;
+  --marquee-fade: min(22vw, 360px);
+  position: relative;
+  overflow: hidden;
+  /* banda iese din container până la marginile ecranului */
+  margin-inline: calc(50% - 50vw);
+  margin-block: 8px 34px;
+  padding-block: 18px 26px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--marquee-fade), #000 calc(100% - var(--marquee-fade)), transparent 100%);
+}
+
+/* doar secțiunea cu banda taie ce trece de marginea ecranului (sub scrollbar) */
+section:has(.services-marquee) {
+  overflow-x: clip;
+}
+
+.services-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: services-marquee 55s linear infinite;
+}
+
+.services-marquee:hover .services-marquee-track,
+.services-marquee:focus-within .services-marquee-track {
+  animation-play-state: paused;
+}
+
+.services-marquee-group {
+  display: flex;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+}
+
+.marquee-service-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  width: 360px;
+  padding: 26px 26px 24px;
+  border: 1px solid rgba(65, 86, 64, 0.16);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(237, 243, 234, 0.9), rgba(255, 255, 255, 0.86)),
+    var(--color-white);
+  box-shadow: 0 14px 34px rgba(46, 51, 47, 0.07);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.45s var(--float-ease, ease),
+    transform 0.45s var(--float-ease, ease);
+}
+
+.marquee-service-card-featured {
+  border-color: rgba(65, 86, 64, 0.3);
+  background:
+    linear-gradient(180deg, rgba(221, 229, 218, 0.95), rgba(255, 255, 255, 0.88)),
+    var(--color-white);
+}
+
+.marquee-service-copy {
+  display: grid;
+  gap: 10px;
+}
+
+.marquee-service-copy .services-path-tag {
+  justify-self: start;
+  margin: 0;
+}
+
+.marquee-service-copy .h3 {
+  margin: 0;
+}
+
+.marquee-service-copy p {
+  margin: 0;
+}
+
+.marquee-service-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.marquee-service-actions .button {
+  animation: none;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+}
+
+@media (hover: hover) {
+  .marquee-service-card:hover {
+    border-color: rgba(65, 86, 64, 0.32);
+    box-shadow:
+      0 24px 50px rgba(46, 51, 47, 0.12),
+      0 0 0 4px rgba(143, 168, 130, 0.12);
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 720px) {
+  .services-marquee {
+    --marquee-gap: 14px;
+    --marquee-fade: 12vw;
+  }
+
+  .marquee-service-card {
+    width: min(82vw, 300px);
+    padding: 22px 20px 20px;
+  }
+
+  .services-marquee-track {
+    animation-duration: 42s;
+  }
+}
+
+@keyframes services-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* când pornește scriptul, mișcarea o face el (și se poate trage cu mouse-ul) */
+.services-marquee.is-js {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.services-marquee.is-js .services-marquee-track {
+  animation: none;
+  will-change: transform;
+}
+
+.services-marquee.is-js a,
+.services-marquee.is-js img {
+  -webkit-user-drag: none;
+}
+
+.services-marquee.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.services-marquee.is-dragging .marquee-service-card {
+  pointer-events: none;
+}
+
+/* fără mișcare: banda devine o listă pe care o derulezi singur */
+@media (prefers-reduced-motion: reduce) {
+  .services-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .services-marquee-track {
+    animation: none;
+  }
+
+  .services-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ===== Poze: hover cu zoom în cadru și o lucire ===== */
+.photo-hover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.6s var(--float-ease, ease),
+    box-shadow 0.6s var(--float-ease, ease);
+}
+
+.photo-hover > img {
+  display: block;
+  border-radius: inherit;
+  box-shadow: none;
+  transition:
+    scale 1.2s var(--float-ease, ease),
+    filter 0.6s ease;
+}
+
+.photo-hover::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.3) 50%, transparent 65%);
+  content: "";
+  pointer-events: none;
+  translate: -110% 0;
+  transition: translate 1s var(--float-ease, ease);
+}
+
+.blog-card-media {
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.article-photo {
+  border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(46, 51, 47, 0.075);
+}
+
+@media (max-width: 1080px) {
+  .about-consultation-media {
+    max-width: 520px;
+  }
+}
+
+@media (hover: hover) {
+  .photo-hover:not(.blog-card-media):hover {
+    box-shadow:
+      0 28px 60px rgba(46, 51, 47, 0.16),
+      0 0 0 4px rgba(143, 168, 130, 0.14);
+    transform: translateY(-6px);
+  }
+
+  .photo-hover:hover > img,
+  .blog-card-link:hover .photo-hover > img {
+    filter: saturate(1.08) brightness(1.02);
+    scale: 1.06;
+  }
+
+  .photo-hover:hover::after,
+  .blog-card-link:hover .photo-hover::after {
+    translate: 110% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-hover,
+  .photo-hover > img,
+  .photo-hover::after {
+    transition: none;
+  }
+
+  .photo-hover::after {
+    display: none;
+  }
+}
+
+/* ===== Despre: drumul meu (tulpină care crește la scroll) ===== */
+.road-section {
+  overflow-x: clip;
+}
+
+.road-heading {
+  display: grid;
+  gap: 14px;
+  max-width: 1000px;
+  margin-bottom: 48px;
+}
+
+.road-heading .h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  text-wrap: balance;
+}
+
+.road-eyebrow {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.road-heading .h1,
+.road-heading .h2 {
+  margin: 0;
+}
+
+.road-accent {
+  color: #b5483b;
+}
+
+.road {
+  position: relative;
+  padding-block: 10px 40px;
+}
+
+.road-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.road-line-base {
+  fill: none;
+  stroke: rgba(65, 86, 64, 0.22);
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.road-line-progress {
+  fill: none;
+  stroke: #4f7a45;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+/* frunzele răsar din tulpină */
+.road-sprout-leaf {
+  fill: #6fa35b;
+  scale: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: scale 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.road-sprout:nth-of-type(3n) .road-sprout-leaf {
+  fill: #8bbf6e;
+}
+
+.road-sprout:nth-of-type(3n + 1) .road-sprout-leaf {
+  fill: #4f8a45;
+}
+
+.road-sprout.is-on .road-sprout-leaf {
+  scale: 1;
+}
+
+.road-sprout-leaf--static {
+  scale: 1;
+}
+
+/* mugurul din vârful tulpinii */
+.road-head {
+  transition: opacity 0.3s ease;
+}
+
+.road-bud {
+  fill: #a3cc84;
+  stroke: #4f7a45;
+  stroke-width: 2;
+}
+
+.road-bud-leaf {
+  fill: #6fa35b;
+}
+
+.road-bud-leaf--b {
+  fill: #8bbf6e;
+}
+
+/* insignele etapelor: sămânță, lăstar, plantă, măr */
+.road-badge-ring {
+  fill: var(--color-white);
+  stroke: rgba(65, 86, 64, 0.25);
+  stroke-width: 2;
+  transition:
+    stroke 0.4s ease,
+    fill 0.4s ease;
+}
+
+.road-badge-icon {
+  scale: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: scale 0.6s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.road-node.is-active .road-badge-ring {
+  fill: #f4f8f1;
+  stroke: #4f7a45;
+}
+
+.road-node.is-active .road-badge-icon {
+  scale: 1;
+}
+
+.road-connector {
+  fill: none;
+  stroke: rgba(79, 122, 69, 0.55);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  stroke-width: 1.5;
+  transition: stroke-dashoffset 0.6s ease 0.15s;
+}
+
+.road-node.is-active .road-connector {
+  stroke-dashoffset: 0;
+}
+
+.road-connector-dot {
+  fill: var(--color-white);
+  stroke: rgba(79, 122, 69, 0.55);
+  stroke-width: 1.5;
+}
+
+/* cardurile, alternând stânga-dreapta; de cealaltă parte: poza sau numărul etapei */
+.road-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr);
+  row-gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.road-item,
+.road-aside-item {
+  grid-row: var(--row);
+  grid-column: 1;
+  align-self: start;
+}
+
+.road-item--right {
+  grid-column: 3;
+}
+
+/* rădăcinile care cresc în ultimul card */
+.road-roots path {
+  fill: none;
+  stroke: rgba(222, 205, 170, 0.6);
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+.road-node.is-active .road-roots path {
+  stroke-dashoffset: 0;
+}
+
+/* ultima etapă: centrată sub tulpină, care intră în ea */
+.road-item--center {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 760px);
+  margin-top: 30px;
+}
+
+.road-item--center .road-card {
+  padding-top: 104px;
+  text-align: center;
+  translate: 0 40px;
+}
+
+.road-item--center .road-card.is-seen {
+  translate: 0 0;
+}
+
+.road-item--center .road-card-title {
+  justify-content: center;
+}
+
+.road-item--center .road-card-text p {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.road-aside-item.road-item--left {
+  justify-self: end;
+  text-align: right;
+}
+
+.road-aside-item.road-item--right {
+  justify-self: start;
+}
+
+.road-photo {
+  width: 400px;
+  max-width: 100%;
+  border-radius: 22px;
+  opacity: 0;
+  transition:
+    opacity 0.8s ease,
+    translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.6s var(--float-ease, ease),
+    box-shadow 0.6s var(--float-ease, ease);
+}
+
+.road-photo > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.road-number {
+  padding-top: 4px;
+  color: rgba(79, 122, 69, 0.28);
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-size: clamp(4.5rem, 8vw, 7rem);
+  font-style: italic;
+  line-height: 0.9;
+  opacity: 0;
+  transition:
+    opacity 0.8s ease,
+    translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.road-aside-item.road-item--left > * {
+  translate: -48px 0;
+}
+
+.road-aside-item.road-item--right > * {
+  translate: 48px 0;
+}
+
+.road-aside-item > .is-seen {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.road-card {
+  padding: 26px 28px 24px;
+  border: 1px solid rgba(65, 86, 64, 0.12);
+  border-radius: 22px;
+  background: rgba(255, 253, 248, 0.92);
+  box-shadow: 0 22px 50px rgba(46, 51, 47, 0.08);
+  opacity: 0;
+  transition:
+    opacity 0.7s ease,
+    translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.road-item--left .road-card {
+  translate: -40px 0;
+}
+
+.road-item--right .road-card {
+  translate: 40px 0;
+}
+
+.road-card.is-seen {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (hover: hover) {
+  .road-card:hover {
+    box-shadow: 0 28px 60px rgba(46, 51, 47, 0.14);
+    transform: translateY(-5px);
+  }
+}
+
+.road-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  color: var(--color-text);
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.road-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #b5483b;
+  color: #fff;
+  font-family: var(--font-body, inherit);
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.road-card-sub {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.road-card-place {
+  margin: 2px 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.road-card-text {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.road-card-text p {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.road-cta {
+  margin-top: 22px;
+}
+
+.road-card--now .road-card-text p {
+  color: rgba(247, 244, 238, 0.8);
+}
+
+.road-card--now .road-cta {
+  border-color: #f7f4ee;
+  background: #f7f4ee;
+  color: #2f3d2d;
+}
+
+.road-card-stage {
+  margin: 0;
+  color: #b5483b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.road-card-points {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.road-card-points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.road-card-points li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #6fa35b;
+  border-radius: 50%;
+  content: "";
+}
+
+.road-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.road-tags li {
+  padding: 5px 12px;
+  border: 1px solid rgba(65, 86, 64, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* etapa de acum, evidențiată */
+.road-card--now {
+  border-color: transparent;
+  background: #2f3d2d;
+}
+
+.road-card--now .road-card-title,
+.road-card--now .road-card-sub {
+  color: #f7f4ee;
+}
+
+.road-card--now .road-card-place,
+.road-card--now .road-card-points li {
+  color: rgba(247, 244, 238, 0.75);
+}
+
+.road-card--now .road-card-stage {
+  color: #f0a08a;
+}
+
+.road-card--now .road-tags li {
+  border-color: rgba(247, 244, 238, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f7f4ee;
+}
+
+@media (max-width: 759px) {
+  .road-list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding-left: 54px;
+  }
+
+  .road-item,
+  .road-item--right,
+  .road-item--center,
+  .road-aside-item,
+  .road-aside-item.road-item--left,
+  .road-aside-item.road-item--right {
+    grid-row: auto;
+    grid-column: 1;
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .road-item:not(:first-child) {
+    margin-top: 32px;
+  }
+
+  /* pe telefon numărul etapei nu mai e nevoie: e în card */
+  .road-aside-item:has(.road-number) {
+    display: none;
+  }
+
+  .road-aside-item {
+    margin-top: 16px;
+  }
+
+  .road-photo {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .road-aside-item.road-item--left > *,
+  .road-aside-item.road-item--right > *,
+  .road-item--left .road-card,
+  .road-item--right .road-card {
+    translate: 24px 0;
+  }
+
+  .road-aside-item > .is-seen,
+  .road-card.is-seen {
+    translate: 0 0;
+  }
+
+  .road-card {
+    padding: 22px 20px 20px;
+  }
+
+  .road-item--center {
+    width: auto;
+  }
+
+  .road-list .road-item--center {
+    margin-top: 76px;
+  }
+
+  .road-item--center .road-card {
+    padding-top: 78px;
+    text-align: left;
+  }
+
+  .road-item--center .road-card-title {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-card,
+  .road-photo,
+  .road-number,
+  .road-roots path,
+  .road-sprout-leaf,
+  .road-badge-icon,
+  .road-connector {
+    transition: none;
+  }
+
+  .road-card,
+  .road-photo,
+  .road-number {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ===== Intro logo (pensula) ===== */
+.logo-intro {
+  --u: min(3px, 0.37vw);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  cursor: pointer;
+}
+
+.logo-intro.is-flying {
+  pointer-events: none;
+}
+
+/* desenul e gata: fără măștile pensulei, ca logo-ul să rămână întreg în zbor */
+.logo-intro.is-flying [mask] {
+  mask: none;
+}
+
+.logo-intro.is-flying .li-stem {
+  stroke-dasharray: none;
+}
+
+.logo-intro.is-fading {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.logo-intro-off .logo-intro {
+  display: none;
+}
+
+.logo-intro__brand {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  line-height: 1.12;
+  transform-origin: 0 0;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.25, 1);
+  animation: li-slide 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.logo-intro__mark {
+  display: block;
+  flex: none;
+  width: calc(var(--u) * 46.16);
+  height: calc(var(--u) * 50);
+  overflow: visible;
+}
+
+.logo-intro__text {
+  display: grid;
+  gap: calc(var(--u) * 5);
+}
+
+.logo-intro__name {
+  display: block;
+  width: calc(var(--u) * 175.85);
+  height: calc(var(--u) * 26);
+  overflow: visible;
+}
+
+/* loc gol cât rândul mic din header, ca numele să aterizeze exact */
+.logo-intro__role {
+  display: block;
+  height: calc(var(--u) * 12.54);
+}
+
+.logo-intro-lock .brand-mark__semn,
+.logo-intro-lock .brand-mark__nume {
+  visibility: hidden;
+}
+
+.logo-intro-lock .nav-links,
+.logo-intro-lock .mobile-menu-button,
+.logo-intro-lock .brand-mark__text > span {
+  opacity: 0;
+}
+
+.logo-intro-lock .cookie-consent-shell {
+  visibility: hidden;
+}
+
+.logo-intro-reveal .brand-mark__text > span {
+  animation: li-in 0.6s ease 0.1s both;
+}
+
+.logo-intro-reveal .nav-links,
+.logo-intro-reveal .mobile-menu-button {
+  animation: li-drop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s both;
+}
+
+.logo-intro-reveal .site-shell > :not(.site-header) {
+  animation: li-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
+}
+
+.logo-intro-reveal .cookie-consent-shell {
+  animation: li-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both;
+}
+
+.li-s {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: li-draw var(--t) linear var(--d) forwards;
+}
+
+/* mărul și numele se scriu în același timp, în ~1 secundă:
+   trăsăturile își păstrează ordinea din desen, doar ritmul e strâns */
+.logo-intro__mark .li-s {
+  animation-delay: calc(0.15s + (var(--d) - 0.245s) * 0.69);
+  animation-duration: calc(var(--t) * 0.69);
+}
+
+.logo-intro__name .li-s {
+  animation-delay: calc(0.2s + (var(--d) - 1.575s) * 1.04);
+  animation-duration: calc(var(--t) * 1.04);
+}
+
+.li-flesh {
+  opacity: 0;
+  animation: li-fade 0.31s ease 0.42s forwards;
+}
+
+.li-stem {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: li-draw 0.15s ease-out 0.56s forwards;
+}
+
+.li-leaf {
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: li-leaf 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) 0.64s forwards;
+}
+
+@keyframes li-slide {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes li-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes li-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes li-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes li-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes li-rise {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes li-leaf {
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro {
+    display: none;
+  }
+}
+
+/* ===== Servicii: pagina ca un drum în 3 pași ===== */
+
+/* hero în două coloane: text + cardul consultației */
+.services-hero--split {
+  padding: 88px 0 76px;
+}
+
+.services-hero-grid {
+  align-items: center;
+  display: grid;
+  gap: 56px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+}
+
+.services-hero-intro {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+
+.services-hero-intro .eyebrow {
+  margin: 0;
+}
+
+.services-hero-intro .h1 {
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+}
+
+.services-hero-intro .lead {
+  max-width: 580px;
+}
+
+.services-hero-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(65, 86, 64, 0.16);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 16px;
+  padding: 30px;
+  rotate: -1.2deg;
+  transition:
+    rotate 0.5s var(--float-ease, ease),
+    box-shadow 0.5s ease;
+}
+
+.services-hero-card:hover {
+  box-shadow: 0 26px 70px rgba(46, 51, 47, 0.12);
+  rotate: 0deg;
+}
+
+.services-hero-card .services-path-tag {
+  justify-self: start;
+  margin: 0;
+}
+
+.services-hero-card-title {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
+
+.services-hero-facts {
+  display: grid;
+  margin: 0;
+}
+
+.services-hero-facts div {
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.services-hero-facts dt {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.services-hero-facts dd {
+  color: var(--color-green-dark);
+  font-weight: 800;
+  margin: 0;
+  text-align: right;
+}
+
+.services-hero-card-link {
+  color: var(--color-green-dark);
+  font-weight: 800;
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* pentru cine: 8 etichete scurte */
+.services-audience-heading .eyebrow {
+  margin: 0;
+}
+
+.services-tag-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 0;
+}
+
+.services-tag-grid > li {
+  min-width: 0;
+}
+
+.services-tag-grid .reveal {
+  height: 100%;
+}
+
+.services-tag {
+  align-content: start;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(65, 86, 64, 0.14);
+  border-radius: 16px;
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 18px 20px;
+  position: relative;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.services-tag:hover {
+  border-color: rgba(65, 86, 64, 0.26);
+  box-shadow: 0 14px 30px rgba(46, 51, 47, 0.07);
+  transform: translateY(-2px);
+}
+
+.services-tag-title {
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.services-tag-text {
+  color: var(--color-muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.services-exclusion-note--center {
+  display: block;
+  margin: 28px auto 0;
+  max-width: 760px;
+  text-align: center;
+}
+
+/* traseul: tulpina din stânga + pașii */
+.services-journey-heading {
+  margin: 0 auto 60px;
+  max-width: 880px;
+}
+
+.journey {
+  --badge: 60px;
+  --gutter: 32px;
+  display: grid;
+  gap: 92px;
+  position: relative;
+}
+
+.journey-stem {
+  height: var(--stem-height, 0);
+  left: calc(var(--badge) / 2 - 2px);
+  pointer-events: none;
+  position: absolute;
+  top: var(--stem-top, 0);
+  width: 4px;
+}
+
+.journey-stem::before {
+  border-left: 2px dashed rgba(65, 86, 64, 0.24);
+  bottom: 0;
+  content: "";
+  left: 1px;
+  position: absolute;
+  top: 0;
+}
+
+.journey-stem-fill {
+  background: #4f7a45;
+  border-radius: 4px;
+  inset: 0;
+  position: absolute;
+  transform: scaleY(var(--stem-p, 0));
+  transform-origin: top;
+}
+
+.journey-leaf {
+  background: #6fa35b;
+  border-radius: 0 100% 0 100%;
+  height: 9px;
+  left: 2px;
+  margin-top: -4.5px;
+  position: absolute;
+  rotate: calc(-90deg + var(--side) * 55deg);
+  scale: 0;
+  top: calc(var(--f) * 100%);
+  transform-origin: 0 50%;
+  transition: scale 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+  width: 19px;
+}
+
+.journey-leaf:nth-of-type(3n) {
+  background: #8bbf6e;
+}
+
+.journey-leaf:nth-of-type(3n + 1) {
+  background: #4f8a45;
+}
+
+.journey-leaf.is-on {
+  scale: 1;
+}
+
+.journey-step {
+  align-items: start;
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: var(--badge) minmax(0, 1fr);
+}
+
+.journey-badge {
+  background: var(--color-white);
+  border: 2px solid rgba(65, 86, 64, 0.25);
+  border-radius: 50%;
+  height: var(--badge);
+  padding: 8px;
+  position: relative;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+  width: var(--badge);
+  z-index: 1;
+}
+
+.journey-badge svg {
+  display: block;
+  overflow: visible;
+}
+
+.journey-badge-icon {
+  scale: 0;
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: scale 0.6s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.journey-step.is-reached .journey-badge {
+  background: #f4f8f1;
+  border-color: #4f7a45;
+  box-shadow: 0 0 0 7px rgba(79, 122, 69, 0.1);
+}
+
+.journey-step.is-reached .journey-badge-icon {
+  scale: 1;
+}
+
+.journey-content {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+}
+
+.journey-step-head {
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+  padding-top: 4px;
+}
+
+.journey-step-head .eyebrow {
+  margin: 0;
+}
+
+.journey-step-title {
+  font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+}
+
+.journey-step-head .lead {
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+}
+
+.journey-card {
+  gap: 24px;
+}
+
+.journey-badge-row {
+  margin-top: 0;
+}
+
+.services-badge--soft {
+  background: var(--color-green-soft);
+  border: 1px solid rgba(65, 86, 64, 0.16);
+  color: var(--color-green-dark);
+}
+
+/* variantele planului, la vedere în cardul direcției */
+.plan-options-block {
+  display: grid;
+  gap: 10px;
+}
+
+.plan-options-label {
+  color: var(--color-green-dark);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.plan-options-block .plan-options {
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+
+.plan-options-block .plan-option {
+  padding: 12px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.plan-options-block .plan-option:hover {
+  border-color: rgba(65, 86, 64, 0.3);
+  transform: translateY(-2px);
+}
+
+.path-price-note {
+  background: rgba(237, 243, 234, 0.82);
+  border-radius: var(--radius-sm);
+  color: var(--color-green-dark);
+  font-weight: 900;
+  margin: 0;
+  padding: 12px 14px;
+}
+
+/* analiza compoziției corporale, după traseu */
+.services-extra-card {
+  background: rgba(237, 243, 234, 0.6);
+  border: 1px solid rgba(65, 86, 64, 0.14);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 76px 0 0 92px;
+  padding: 30px;
+}
+
+.services-extra-copy {
+  align-content: start;
+  display: grid;
+  gap: 10px;
+}
+
+.services-extra-copy .services-path-tag {
+  justify-self: start;
+  margin: 0;
+}
+
+.services-extra-details {
+  align-content: start;
+  color: var(--color-muted);
+  display: grid;
+  gap: 12px;
+  line-height: 1.65;
+}
+
+.services-extra-details p {
+  margin: 0;
+}
+
+.services-extra-details .button {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+/* tarifele pe scurt, ca un meniu */
+.services-price-section {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.services-price-heading {
+  margin: 0 auto 40px;
+}
+
+.price-menu {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(65, 86, 64, 0.14);
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  column-gap: 56px;
+  columns: 2;
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 40px 44px 12px;
+}
+
+.price-menu-group {
+  break-inside: avoid;
+  margin-bottom: 28px;
+}
+
+.price-menu-group-title {
+  color: var(--color-green);
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 1.45rem;
+  font-style: italic;
+  margin: 0 0 4px;
+}
+
+.price-menu-list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.price-row {
+  align-items: baseline;
+  border-radius: 12px;
+  color: inherit;
+  column-gap: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(24px, 1fr) auto;
+  row-gap: 2px;
+  margin: 0 -10px;
+  padding: 11px 10px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.price-row:hover {
+  background: rgba(237, 243, 234, 0.75);
+}
+
+.price-row-label {
+  color: var(--color-text);
+  font-weight: 800;
+  line-height: 1.35;
+  min-width: 0;
+}
+
+.price-row-meta {
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  grid-column: 1 / -1;
+  line-height: 1.45;
+}
+
+.price-row-dots {
+  align-self: end;
+  border-bottom: 2px dotted rgba(65, 86, 64, 0.3);
+  margin-bottom: 6px;
+}
+
+.price-row-value {
+  color: var(--color-green-dark);
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .services-hero-grid {
+    gap: 36px;
+    grid-template-columns: 1fr;
+  }
+
+  .services-hero-card {
+    max-width: 520px;
+  }
+
+  .services-tag-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .services-hero--split {
+    padding: 56px 0 52px;
+  }
+
+  .services-hero-intro .h1 {
+    font-size: clamp(2.4rem, 11vw, 3.3rem);
+  }
+
+  .services-hero-card {
+    padding: 22px;
+    rotate: 0deg;
+  }
+
+  .services-journey-heading {
+    margin-bottom: 40px;
+  }
+
+  .journey {
+    --badge: 40px;
+    --gutter: 14px;
+    gap: 64px;
+  }
+
+  .journey-badge {
+    padding: 4px;
+  }
+
+  .journey-step-head {
+    padding-top: 0;
+  }
+
+  /* pe telefon doar titlul pasului stă lângă insignă; cardurile trec pe toată
+     lățimea, peste tulpină */
+  .journey-step {
+    row-gap: 20px;
+  }
+
+  .journey-content {
+    display: contents;
+  }
+
+  .journey-content > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .journey-content > :first-child {
+    grid-column: 2;
+  }
+
+  .services-extra-card {
+    grid-template-columns: 1fr;
+    margin-left: 0;
+    padding: 22px;
+  }
+
+  .price-menu {
+    columns: 1;
+    padding: 26px 20px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-tag-grid {
+    gap: 10px;
+  }
+
+  .services-tag {
+    padding: 14px 14px;
+  }
+
+  .services-tag-title {
+    font-size: 0.95rem;
+  }
+
+  .services-tag-text {
+    font-size: 0.86rem;
+  }
+
+  .price-row-value {
+    font-size: 1.15rem;
+  }
+}
+
+/* pe telefon variantele planului: câte un rând, cu prețul în dreapta */
+@media (max-width: 520px) {
+  .plan-options-block .plan-options {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-options-block .plan-option {
+    align-items: baseline;
+    column-gap: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .plan-options-block .plan-option p {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .plan-options-block .plan-option span {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+}
+
+/* pe telefon textul despre Teodora de pe pagina principală nu mai e
+   întins pe toată lățimea (făcea goluri mari între cuvinte) */
+@media (max-width: 700px) {
+  .home-about-copy-stack .body-text {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-stem-fill,
+  .journey-leaf,
+  .journey-badge,
+  .journey-badge-icon,
+  .services-hero-card {
+    transition: none;
+  }
+}
+
+/* ===== Blog: filtre pe categorii ===== */
+.blog-explorer {
+  display: grid;
+  gap: 28px;
+}
+
+.blog-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.blog-filter {
+  align-items: center;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(65, 86, 64, 0.24);
+  border-radius: 999px;
+  color: var(--color-green-dark);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  gap: 8px;
+  padding: 9px 16px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.blog-filter span {
+  background: var(--color-green-soft);
+  border-radius: 999px;
+  color: var(--color-green-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.blog-filter:hover {
+  border-color: rgba(65, 86, 64, 0.45);
+  transform: translateY(-1px);
+}
+
+.blog-filter.is-active {
+  background: var(--color-green-dark);
+  border-color: var(--color-green-dark);
+  color: var(--color-white);
+}
+
+.blog-filter.is-active span {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+}
+
+.blog-filter:focus-visible {
+  outline: 3px solid rgba(102, 120, 98, 0.45);
+  outline-offset: 2px;
+}
+
+.blog-grid-item {
+  animation: blogCardIn 0.55s var(--float-ease, ease) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 60ms);
+}
+
+@keyframes blogCardIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .blog-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-inline: -16px;
+    mask-image: linear-gradient(90deg, #000 82%, transparent);
+    overflow-x: auto;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+
+  .blog-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .blog-filter {
+    flex: 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-grid-item {
+    animation: none;
+  }
+
+  .blog-filter {
+    transition: none;
+  }
+}
+
+/* ===== Contact: poza mare + listă editorială ===== */
+.contact-split {
+  align-items: start;
+  display: grid;
+  gap: 64px;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+}
+
+.contact-split-photo-wrap {
+  position: sticky;
+  top: 110px;
+}
+
+.contact-split-photo {
+  border-radius: 22px;
+}
+
+.contact-split-photo img {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: 40% center;
+  width: 100%;
+}
+
+.contact-split-copy {
+  display: grid;
+  gap: 22px;
+  padding-top: 8px;
+}
+
+.contact-split-copy .h1 {
+  font-size: clamp(2.6rem, 4.6vw, 4.3rem);
+}
+
+.contact-rows {
+  border-bottom: 1px solid rgba(46, 51, 47, 0.14);
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.contact-row {
+  align-items: center;
+  border-top: 1px solid rgba(46, 51, 47, 0.14);
+  color: inherit;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 110px minmax(0, 1fr) 28px;
+  padding: 20px 6px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    padding 0.35s var(--float-ease, ease);
+}
+
+.contact-row:hover {
+  background: rgba(237, 243, 234, 0.55);
+  padding-left: 16px;
+}
+
+.contact-row:focus-visible {
+  outline: 3px solid rgba(102, 120, 98, 0.45);
+  outline-offset: 2px;
+}
+
+.contact-row-label {
+  color: var(--color-green);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.contact-row-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contact-row-value {
+  color: var(--color-text);
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.contact-row-note {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.contact-row-arrow {
+  color: var(--color-green-dark);
+  font-size: 1.3rem;
+  justify-self: end;
+  transition: translate 0.35s var(--float-ease, ease);
+}
+
+.contact-row:hover .contact-row-value {
+  color: var(--color-green-dark);
+}
+
+.contact-row:hover .contact-row-arrow {
+  translate: 6px 0;
+}
+
+.contact-row--primary .contact-row-value {
+  color: var(--color-green-dark);
+}
+
+.contact-row--primary .contact-row-note {
+  color: var(--color-green-dark);
+  font-weight: 800;
+}
+
+.contact-split-footer {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-split-note {
+  color: var(--color-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.contact-split-social {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .contact-split {
+    gap: 32px;
+    grid-template-columns: 1fr;
+  }
+
+  .contact-split-photo-wrap {
+    max-width: 520px;
+    position: static;
+  }
+
+  .contact-split-photo img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-row {
+    gap: 6px 12px;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    padding: 16px 4px;
+  }
+
+  .contact-row-label {
+    grid-column: 1 / -1;
+  }
+
+  .contact-row:hover {
+    padding-left: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-row,
+  .contact-row-arrow,
+  .contact-row-value {
+    transition: none;
+  }
+}
+
+/* ===== Întrebări frecvente: cuprins de revistă ===== */
+.faq-index {
+  --p-line: rgba(46, 51, 47, 0.14);
+  --p-hover: rgba(237, 243, 234, 0.55);
+  --p-muted: var(--color-muted);
+  --p-icon: var(--color-green-dark);
+  --p-icon-border: rgba(65, 86, 64, 0.35);
+  --p-icon-fill: var(--color-green-dark);
+  --p-icon-on: #f7f4ee;
+  border-top: 1px solid var(--p-line);
+  margin-top: 12px;
+}
+
+.faq-index-row {
+  border-bottom: 1px solid var(--p-line);
+}
+
+.faq-index-heading {
+  margin: 0;
+}
+
+.faq-index-toggle {
+  align-items: flex-start;
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: 6px 14px;
+  padding: 22px 8px;
+  scroll-margin-top: 110px;
+  text-align: left;
+  transition:
+    background 0.3s ease,
+    padding 0.45s var(--float-ease, ease);
+  width: 100%;
+}
+
+.faq-index-toggle:hover {
+  background: rgba(237, 243, 234, 0.4);
+  padding-left: 24px;
+}
+
+.faq-index-toggle:focus-visible {
+  outline: 3px solid rgba(200, 144, 115, 0.7);
+  outline-offset: -3px;
+}
+
+.faq-index-name {
+  flex: 0 1 auto;
+  font-family: var(--font-heading), Georgia, serif;
+  min-width: 0;
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  transition: color 0.3s ease;
+}
+
+.faq-index-toggle:hover .faq-index-name,
+.faq-index-row.is-open .faq-index-name {
+  color: var(--color-green-dark);
+}
+
+.faq-index-count {
+  color: var(--color-green);
+  flex: none;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding-top: 0.45em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.faq-index-toggle .faq-round-icon {
+  align-self: center;
+  height: 46px;
+  margin-left: auto;
+  width: 46px;
+}
+
+.faq-index-toggle .faq-round-icon::before,
+.faq-index-toggle .faq-round-icon::after {
+  margin-left: -8px;
+  width: 16px;
+}
+
+.faq-index-body {
+  animation: faqIndexIn 0.5s 0.05s both;
+  padding: 0 8px 46px;
+}
+
+@keyframes faqIndexIn {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* butonul rotund cu + care devine − */
+.faq-round-icon {
+  border: 1px solid var(--p-icon-border);
+  border-radius: 50%;
+  flex: 0 0 auto;
+  height: 40px;
+  position: relative;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+  width: 40px;
+}
+
+.faq-round-icon::before,
+.faq-round-icon::after {
+  background: var(--p-icon);
+  border-radius: 2px;
+  content: "";
+  height: 2px;
+  left: 50%;
+  margin: -1px 0 0 -7px;
+  position: absolute;
+  top: 50%;
+  transition:
+    background 0.3s ease,
+    transform 0.35s ease;
+  width: 14px;
+}
+
+.faq-round-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq-round-icon--small {
+  height: 32px;
+  width: 32px;
+}
+
+.faq-round-icon--small::before,
+.faq-round-icon--small::after {
+  margin-left: -5.5px;
+  width: 11px;
+}
+
+.faq-index-toggle:hover .faq-round-icon,
+.faq-index-row.is-open .faq-index-toggle .faq-round-icon,
+.faq-index .faq-item.is-open .faq-round-icon,
+.faq-index .faq-button:hover .faq-round-icon {
+  background: var(--p-icon-fill);
+  border-color: var(--p-icon-fill);
+}
+
+.faq-index-toggle:hover .faq-round-icon::before,
+.faq-index-toggle:hover .faq-round-icon::after,
+.faq-index-row.is-open .faq-index-toggle .faq-round-icon::before,
+.faq-index-row.is-open .faq-index-toggle .faq-round-icon::after,
+.faq-index .faq-item.is-open .faq-round-icon::before,
+.faq-index .faq-item.is-open .faq-round-icon::after,
+.faq-index .faq-button:hover .faq-round-icon::before,
+.faq-index .faq-button:hover .faq-round-icon::after {
+  background: var(--p-icon-on);
+}
+
+.faq-index-row.is-open .faq-index-toggle .faq-round-icon::after,
+.faq-index .faq-item.is-open .faq-round-icon::after {
+  transform: rotate(0deg);
+}
+
+/* întrebările categoriei deschise: butoane care plutesc ușor, ca restul site-ului */
+.faq-index .faq-list,
+.faq-index .faq-list-column {
+  align-content: start;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-index .faq-list--columns {
+  gap: 12px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.faq-index .faq-item {
+  animation: ui-float 6s ease-in-out infinite;
+  background:
+    linear-gradient(180deg, rgba(237, 243, 234, 0.9), rgba(255, 255, 255, 0.78)),
+    var(--color-white);
+  border: 1px solid rgba(65, 86, 64, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(46, 51, 47, 0.06);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.45s var(--float-ease, ease),
+    transform 0.45s var(--float-ease, ease);
+}
+
+/* fiecare buton plutește puțin decalat față de vecini */
+.faq-index .faq-item:nth-child(3n + 2) {
+  animation-delay: -2s;
+}
+
+.faq-index .faq-item:nth-child(3n) {
+  animation-delay: -4s;
+}
+
+.faq-index .faq-list-column + .faq-list-column .faq-item:nth-child(3n + 1) {
+  animation-delay: -1s;
+}
+
+.faq-index .faq-list-column + .faq-list-column .faq-item:nth-child(3n + 2) {
+  animation-delay: -3s;
+}
+
+.faq-index .faq-list-column + .faq-list-column .faq-item:nth-child(3n) {
+  animation-delay: -5s;
+}
+
+.faq-index .faq-item:hover {
+  background:
+    linear-gradient(180deg, rgba(237, 243, 234, 0.9), rgba(255, 255, 255, 0.78)),
+    var(--color-white);
+  border-color: rgba(65, 86, 64, 0.32);
+  box-shadow:
+    0 20px 40px rgba(46, 51, 47, 0.1),
+    0 0 0 4px rgba(143, 168, 130, 0.12);
+  transform: translateY(-4px);
+}
+
+/* cât citești un răspuns, butonul stă pe loc */
+.faq-index .faq-item.is-open {
+  animation-play-state: paused;
+  background:
+    linear-gradient(180deg, rgba(221, 229, 218, 0.95), rgba(255, 255, 255, 0.86)),
+    var(--color-white);
+  border-color: rgba(65, 86, 64, 0.3);
+}
+
+.faq-index .faq-item.is-open:hover {
+  transform: none;
+}
+
+.faq-index .faq-button {
+  align-items: center;
+  color: var(--color-text);
+  display: grid;
+  font-size: 1rem;
+  font-weight: 700;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  line-height: 1.4;
+  padding: 16px 16px 16px 20px;
+}
+
+.faq-index .faq-button:focus-visible {
+  border-radius: 18px;
+  outline: 3px solid rgba(200, 144, 115, 0.7);
+  outline-offset: -3px;
+}
+
+.faq-index .faq-panel {
+  animation: faqIndexIn 0.35s both;
+  color: var(--p-muted);
+  line-height: 1.75;
+  padding: 0 20px 20px;
+}
+
+@media (max-width: 760px) {
+  .faq-index-toggle {
+    display: grid;
+    gap: 4px 14px;
+    grid-template-areas:
+      "name icon"
+      "count icon";
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 18px 4px;
+  }
+
+  .faq-index-toggle:hover {
+    padding-left: 10px;
+  }
+
+  .faq-index-name {
+    font-size: clamp(1.55rem, 6.6vw, 1.9rem);
+    grid-area: name;
+  }
+
+  .faq-index-count {
+    grid-area: count;
+    padding-top: 0;
+  }
+
+  .faq-index-toggle .faq-round-icon {
+    grid-area: icon;
+    height: 44px;
+    margin-left: 0;
+    width: 44px;
+  }
+
+  .faq-index-body {
+    padding: 0 0 32px;
+  }
+
+  .faq-index .faq-list--columns {
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+
+  .faq-index .faq-list-column {
+    gap: 10px;
+  }
+
+  .faq-index .faq-button {
+    padding: 14px 12px 14px 16px;
+  }
+
+  .faq-index .faq-panel {
+    padding: 0 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-index-toggle,
+  .faq-index .faq-button,
+  .faq-round-icon,
+  .faq-round-icon::before,
+  .faq-round-icon::after {
+    transition: none;
+  }
+
+  .faq-index-body,
+  .faq-index .faq-item,
+  .faq-index .faq-panel {
+    animation: none;
   }
 }

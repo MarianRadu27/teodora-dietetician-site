@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { HomeNeedsAccordion } from "./components/HomeNeedsAccordion";
 import { RevealOnScroll } from "./components/RevealOnScroll";
+import { ServicesMarquee } from "./components/services/ServicesMarquee";
 import { formatReadingTime } from "../lib/readingTime";
 import { client } from "../sanity/client";
 import { urlFor } from "../sanity/image";
@@ -13,7 +14,6 @@ import {
   credentials,
   faqCategories,
   patientNeeds,
-  services,
   workProcess,
 } from "./siteContent";
 
@@ -129,21 +129,9 @@ export default async function HomePage() {
             </div>
           </RevealOnScroll>
 
-          <div className="card-grid grid-3 home-services-grid">
-            {services.map((service, index) => (
-              <RevealOnScroll delay={index * 80} key={service.slug}>
-                <article
-                  className={`soft-card service-card home-service-card ${
-                    service.featured ? "home-service-card-featured" : ""
-                  }`.trim()}
-                >
-                  <p className="eyebrow service-card-label">{service.label}</p>
-                  <h3 className="h3">{service.title}</h3>
-                  <p className="body-text">{service.description}</p>
-                </article>
-              </RevealOnScroll>
-            ))}
-          </div>
+          <RevealOnScroll delay={80}>
+            <ServicesMarquee />
+          </RevealOnScroll>
 
           <RevealOnScroll delay={320}>
             <div className="home-services-actions">
@@ -222,13 +210,15 @@ export default async function HomePage() {
           </RevealOnScroll>
 
           <RevealOnScroll className="home-about-media" delay={70}>
-            <img
-              alt="Teodora Pălii, nutriționist-dietetician autorizat"
-              className="about-photo home-about-photo"
-              height={1200}
-              src={brand.aboutHomeImage}
-              width={900}
-            />
+            <div className="photo-hover">
+              <img
+                alt="Teodora Pălii, nutriționist-dietetician autorizat"
+                className="about-photo home-about-photo"
+                height={1200}
+                src={brand.aboutHomeImage}
+                width={900}
+              />
+            </div>
           </RevealOnScroll>
 
           <RevealOnScroll className="home-about-copy" delay={120}>

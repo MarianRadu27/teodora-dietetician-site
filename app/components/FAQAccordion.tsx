@@ -2,6 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 
+/* Întrebări frecvente ca un cuprins de revistă: categoriile sunt scrise foarte
+   mare, una sub alta, cu numărul de întrebări alături. Când apeși pe una, se
+   desfac dedesubt întrebările ei, pe două coloane (pe telefon, pe una).
+   Linkurile directe (/faq?categorie=...#...) deschid în continuare categoria cerută. */
+
 type FAQItem = {
   question: string;
   answer: string;
@@ -14,6 +19,7 @@ type FAQCategory = {
 };
 
 type FAQAccordionProps = {
+  columns?: 1 | 2;
   idPrefix?: string;
   items: FAQItem[];
 };
@@ -38,10 +44,12 @@ function getCategoryIdFromUrl(categoryIds: string[]) {
   return null;
 }
 
+function countLabel(count: number) {
+  return count === 1 ? "1 întrebare" : `${count} întrebări`;
+}
+
 export function FAQCategoryAccordion({ categories }: FAQCategoryAccordionProps) {
-  const [openCategories, setOpenCategories] = useState<Set<string>>(
-    () => new Set(),
-  );
+  const [openId, setOpenId] = useState<string | null>(null);
   const categoryIds = useMemo(
     () => categories.map((category) => category.id),
     [categories],
@@ -55,7 +63,7 @@ export function FAQCategoryAccordion({ categories }: FAQCategoryAccordionProps) 
         return;
       }
 
-      setOpenCategories(new Set([categoryId]));
+      setOpenId(categoryId);
 
       const target = document.getElementById(categoryId);
 
@@ -76,52 +84,44 @@ export function FAQCategoryAccordion({ categories }: FAQCategoryAccordionProps) 
   }, [categoryIds]);
 
   function toggleCategory(categoryId: string) {
-    setOpenCategories((current) => {
-      const next = new Set(current);
-
-      if (next.has(categoryId)) {
-        next.delete(categoryId);
-      } else {
-        next.add(categoryId);
-      }
-
-      return next;
-    });
+    setOpenId((current) => (current === categoryId ? null : categoryId));
   }
 
   return (
-    <div className="faq-category-stack">
+    <div className="faq-index">
       {categories.map((category) => {
-        const isOpen = openCategories.has(category.id);
+        const isOpen = openId === category.id;
         const panelId = `faq-category-panel-${category.id}`;
 
         return (
           <section
             aria-labelledby={category.id}
-            className="faq-category-section"
+            className={`faq-index-row ${isOpen ? "is-open" : ""}`.trim()}
             key={category.id}
           >
-            <h2 className="faq-category-title">
+            <h2 className="faq-index-heading">
               <button
                 aria-controls={panelId}
                 aria-expanded={isOpen}
-                className="faq-category-toggle"
+                className="faq-index-toggle"
                 id={category.id}
                 onClick={() => toggleCategory(category.id)}
                 type="button"
               >
-                <span>{category.title}</span>
-                <span aria-hidden="true">{isOpen ? "-" : "+"}</span>
+                <span className="faq-index-name">{category.title}</span>
+                <span className="faq-index-count">{countLabel(category.items.length)}</span>
+                <span aria-hidden="true" className="faq-round-icon" />
               </button>
             </h2>
             <div
               aria-labelledby={category.id}
-              className="faq-category-panel"
+              className="faq-index-body"
               hidden={!isOpen}
               id={panelId}
               role="region"
             >
               <FAQAccordion
+                columns={2}
                 idPrefix={`faq-${category.id}`}
                 items={category.items}
               />
@@ -133,55 +133,60 @@ export function FAQCategoryAccordion({ categories }: FAQCategoryAccordionProps) 
   );
 }
 
-export function FAQAccordion({ idPrefix = "faq", items }: FAQAccordionProps) {
-  const [openItems, setOpenItems] = useState<Set<number>>(() => new Set());
+export function FAQAccordion({ columns = 1, idPrefix = "faq", items }: FAQAccordionProps) {
+  // o singură întrebare deschisă: când o deschizi pe alta, cea de dinainte se închide
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   function toggleItem(index: number) {
-    setOpenItems((current) => {
-      const next = new Set(current);
-
-      if (next.has(index)) {
-        next.delete(index);
-      } else {
-        next.add(index);
-      }
-
-      return next;
-    });
+    setOpenIndex((current) => (current === index ? null : index));
   }
 
-  return (
-    <div className="faq-list">
-      {items.map((item, index) => {
-        const isOpen = openItems.has(index);
-        const panelId = `${idPrefix}-panel-${index}`;
-        const buttonId = `${idPrefix}-button-${index}`;
+  function renderItem(item: FAQItem, index: number) {
+    const isOpen = openIndex === index;
+    const panelId = `${idPrefix}-panel-${index}`;
+    const buttonId = `${idPrefix}-button-${index}`;
 
-        return (
-          <section className="faq-item" key={item.question}>
-            <button
-              aria-controls={panelId}
-              aria-expanded={isOpen}
-              className="faq-button"
-              id={buttonId}
-              onClick={() => toggleItem(index)}
-              type="button"
-            >
-              <span>{item.question}</span>
-              <span aria-hidden="true">{isOpen ? "-" : "+"}</span>
-            </button>
-            <div
-              aria-labelledby={buttonId}
-              className="faq-panel"
-              hidden={!isOpen}
-              id={panelId}
-              role="region"
-            >
-              {item.answer}
-            </div>
-          </section>
-        );
-      })}
-    </div>
-  );
+    return (
+      <section className={`faq-item ${isOpen ? "is-open" : ""}`.trim()} key={item.question}>
+        <button
+          aria-controls={panelId}
+          aria-expanded={isOpen}
+          className="faq-button"
+          id={buttonId}
+          onClick={() => toggleItem(index)}
+          type="button"
+        >
+          <span>{item.question}</span>
+          <span aria-hidden="true" className="faq-round-icon faq-round-icon--small" />
+        </button>
+        <div
+          aria-labelledby={buttonId}
+          className="faq-panel"
+          hidden={!isOpen}
+          id={panelId}
+          role="region"
+        >
+          {item.answer}
+        </div>
+      </section>
+    );
+  }
+
+  // pe două coloane, fiecare coloană își are întrebările ei, ca un răspuns
+  // deschis să împingă în jos doar coloana lui
+  if (columns === 2 && items.length > 1) {
+    const half = Math.ceil(items.length / 2);
+    return (
+      <div className="faq-list faq-list--columns">
+        <div className="faq-list-column">
+          {items.slice(0, half).map((item, index) => renderItem(item, index))}
+        </div>
+        <div className="faq-list-column">
+          {items.slice(half).map((item, index) => renderItem(item, index + half))}
+        </div>
+      </div>
+    );
+  }
+
+  return <div className="faq-list">{items.map((item, index) => renderItem(item, index))}</div>;
 }

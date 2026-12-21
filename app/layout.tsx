@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Bodoni_Moda, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 
+import Script from "next/script";
+
+import { LogoIntro } from "./components/LogoIntro";
+import { ScrollTree } from "./components/ScrollTree";
+import { LOGO_INTRO_PRE_SCRIPT } from "./components/logoIntroScript";
 import { CookieConsentManager } from "./components/cookies/CookieConsentManager";
 import { ScrollToTopButton } from "./components/ScrollToTopButton";
 import { SiteFooter } from "./components/SiteFooter";
@@ -16,9 +21,10 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const fraunces = Fraunces({
+const bodoni = Bodoni_Moda({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-fraunces",
+  style: ["italic"],
+  variable: "--font-heading",
 });
 
 export const metadata: Metadata = {
@@ -96,8 +102,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   };
 
   return (
-    <html lang="ro">
-      <body className={`${inter.variable} ${fraunces.variable}`}>
+    <html data-scroll-behavior="smooth" lang="ro" suppressHydrationWarning>
+      <body className={`${inter.variable} ${bodoni.variable}`}>
+        <Script id="logo-intro-pre" strategy="beforeInteractive">
+          {LOGO_INTRO_PRE_SCRIPT}
+        </Script>
+        <LogoIntro />
+        <ScrollTree />
         <script
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           type="application/ld+json"

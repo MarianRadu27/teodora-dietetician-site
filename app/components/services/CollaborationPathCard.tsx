@@ -1,6 +1,9 @@
 import Link from "next/link";
 
-import type { CollaborationPath } from "../../../config/nutritionServices";
+import {
+  getNutritionService,
+  type CollaborationPath,
+} from "../../../config/nutritionServices";
 import { NutritionPlanOptions } from "./NutritionPlanOptions";
 import { ServicesAccordion } from "./ServicesAccordion";
 
@@ -22,7 +25,7 @@ export function CollaborationPathCard({ path }: CollaborationPathCardProps) {
         <p className="body-text">{path.summary}</p>
       </div>
 
-      <ServicesAccordion buttonLabel={path.suitabilityTitle}>
+      <ServicesAccordion buttonLabel={path.suitabilityTitle} defaultOpen>
         <ul className="services-check-list">
           {path.suitability.map((item) => (
             <li key={item}>{item}</li>
@@ -31,10 +34,15 @@ export function CollaborationPathCard({ path }: CollaborationPathCardProps) {
       </ServicesAccordion>
 
       {isPlanPath ? (
-        <ServicesAccordion buttonLabel="Vezi variantele planului">
+        <div className="plan-options-block">
+          <p className="plan-options-label">Variantele planului</p>
           <NutritionPlanOptions />
-        </ServicesAccordion>
-      ) : null}
+        </div>
+      ) : (
+        <p className="path-price-note">
+          Preț: {getNutritionService(path.detailsAnchor).priceLabel}
+        </p>
+      )}
 
       <p className="body-text">{path.explanation}</p>
       <Link className="button button-secondary" href={path.bookingQuery}>
