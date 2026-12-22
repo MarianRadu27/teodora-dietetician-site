@@ -110,6 +110,28 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+
+      <div className="container footer-bottom">
+        <a
+          aria-label="Site realizat de ssl-design, Product Designer, Iași și remote (se deschide într-o filă nouă)"
+          className="footer-credit"
+          href="https://ssl-design.framer.website/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <span>Site realizat de</span>
+          <img
+            alt="ssl-design"
+            decoding="async"
+            height={26}
+            loading="lazy"
+            src="/logo/ssl-design.webp"
+            width={128}
+          />
+          <span aria-hidden="true" className="footer-credit-sep">|</span>
+          <span className="footer-credit-role">Product Designer | Iași și remote</span>
+        </a>
+      </div>
     </footer>
   );
 }

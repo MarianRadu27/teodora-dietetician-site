@@ -2199,6 +2199,92 @@ select:focus-visible {
   text-underline-offset: 4px;
 }
 
+/* semnătura designerului, în colțul de jos al footerului */
+.footer-bottom {
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 36px;
+  padding-top: 20px;
+}
+
+.footer-credit {
+  align-items: center;
+  color: rgba(255, 255, 255, 0.5);
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  gap: 6px 10px;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+  text-decoration: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--float-ease, ease);
+}
+
+.footer-credit img {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+
+.footer-credit-sep {
+  opacity: 0.5;
+}
+
+.footer-credit-role {
+  white-space: nowrap;
+}
+
+.footer-credit:hover,
+.footer-credit:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.footer-credit:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 6px;
+}
+
+/* lasă loc butonului „înapoi sus”, care stă fix în colțul din dreapta jos */
+@media (max-width: 1340px) {
+  .footer-bottom {
+    padding-right: 64px;
+  }
+}
+
+@media (max-width: 760px) {
+  .footer-bottom {
+    justify-content: flex-start;
+    margin-top: 28px;
+    padding-right: 0;
+  }
+
+  /* pe telefon rolul trece pe rândul de dedesubt, fără bara de despărțire */
+  .footer-credit-sep {
+    display: none;
+  }
+
+  .footer-credit-role {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-credit {
+    transition: none;
+  }
+
+  .footer-credit:hover,
+  .footer-credit:focus-visible {
+    transform: none;
+  }
+}
+
 .footer-cookie-button {
   background: transparent;
   border: 0;
@@ -6184,38 +6270,34 @@ section:has(.services-marquee) {
   }
 
   .journey {
-    --badge: 40px;
-    --gutter: 14px;
-    gap: 64px;
+    --badge: 32px;
+    --gutter: 12px;
+    gap: 60px;
+    margin-left: -8px;
   }
 
   .journey-badge {
-    padding: 4px;
+    padding: 3px;
   }
 
   .journey-step-head {
     padding-top: 0;
   }
 
-  /* pe telefon doar titlul pasului stă lângă insignă; cardurile trec pe toată
-     lățimea, peste tulpină */
-  .journey-step {
-    row-gap: 20px;
-  }
-
+  /* pe telefon tot conținutul pasului stă în dreapta tulpinii, ca linia verde
+     să curgă pe lângă carduri, nu pe sub ele */
   .journey-content {
-    display: contents;
+    gap: 20px;
   }
 
-  .journey-content > * {
-    grid-column: 1 / -1;
-    min-width: 0;
-    position: relative;
-    z-index: 1;
+  .journey .services-main-card,
+  .journey .collaboration-path-card,
+  .journey .follow-up-card {
+    padding: 18px;
   }
 
-  .journey-content > :first-child {
-    grid-column: 2;
+  .journey .services-mode-link-card {
+    padding: 16px;
   }
 
   .services-extra-card {
